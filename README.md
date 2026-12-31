@@ -365,12 +365,6 @@ gradlew.bat testDebugUnitTest
 gradlew.bat assembleDebug
 ```
 
-APK hasil build berada di:
-
-```text
-app/build/outputs/apk/debug/app-debug.apk
-```
-
 ### Membuat APK Release
 
 Konfigurasi signing release belum disediakan di proyek. Untuk build release, tambahkan keystore dan konfigurasi signing pada `app/build.gradle.kts` atau Gradle properties secara aman:
@@ -492,50 +486,3 @@ Menghapus data aplikasi atau melakukan uninstall dapat menghapus database, prefe
 - Efektivitas pengingat bergantung pada pengaturan penghemat baterai, mode tidur, pembatasan latar belakang, OEM, dan status izin perangkat.
 - Alarm foreground dan pengingat perlu diuji pada perangkat fisik karena hasil Android Emulator bisa berbeda.
 - Backup otomatis WorkManager dapat menunggu constraint baterai atau jadwal OS.
-
-## Pemecahan Masalah
-
-### Gradle Sync Gagal
-
-1. Pastikan JDK 17 dipilih pada Android Studio.
-2. Pastikan SDK Platform 36 tersedia.
-3. Aktifkan internet untuk dependency pertama kali.
-4. Jalankan:
-
-   ```bat
-   gradlew.bat --stop
-   gradlew.bat clean
-   gradlew.bat assembleDebug
-   ```
-
-### `local.properties` Tidak Ditemukan atau SDK Tidak Terbaca
-
-Buat atau ubah `local.properties` pada root proyek:
-
-```properties
-sdk.dir=C:\\Users\\NamaPengguna\\AppData\\Local\\Android\\Sdk
-```
-
-Ganti `NamaPengguna` dengan nama pengguna Windows yang digunakan.
-
-### Pengingat Tidak Berbunyi
-
-- Pastikan pengingat global aktif.
-- Pastikan pengingat habit aktif.
-- Berikan izin notifikasi.
-- Aktifkan alarm presisi jika ingin jadwal lebih akurat.
-- Pilih **Abaikan penghemat baterai** pada pengaturan aplikasi.
-- Periksa pengaturan alarm/notifikasi Android dan mode Jangan Ganggu.
-- Pada beberapa perangkat, batasi aplikasi hanya saat diperlukan untuk melihat apakah pembatas OEM memengaruhi alarm.
-
-### Restore Gagal
-
-- Pastikan file berasal dari backup Habitura.
-- Pastikan passphrase benar.
-- Pastikan file tidak rusak atau dimodifikasi.
-- Pastikan ukuran file tidak melebihi 10 MB.
-- Restore tidak mengubah database sebelum file berhasil didekripsi dan divalidasi.
-
-### Build Berhasil tetapi Aplikasi Tidak Terpasang
-
-Periksa apakah versi lama terpasang dengan application ID dan signing berbeda. Setelah memastikan tidak ada kebutuhan data lama, hapus versi lama dari perangkat lalu pasang kembali `app-debug.apk`.
