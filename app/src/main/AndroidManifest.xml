@@ -12,7 +12,7 @@
     <application
         android:name=".HabituraApplication"
         android:allowBackup="false"
-        android:icon="@mipmap/ic_launcher"
+        android:icon="@drawable/habitura_icon"
         android:label="Habitura"
         android:supportsRtl="true"
         android:theme="@style/Theme.Habitura">
