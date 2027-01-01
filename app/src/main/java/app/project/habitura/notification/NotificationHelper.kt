@@ -127,13 +127,8 @@ object NotificationHelper {
     }
 
     fun cancelIgnoredReminder(context: Context, id: Long) {
-        cancelPhase(context, id)
+        cancelAlarmSession(context, id)
         NotificationManagerCompat.from(context).cancel(ignoredReminderNotificationId(id))
-        NotificationManagerCompat.from(context).cancel(id.toInt())
-        ignoredReminders(context).edit()
-            .remove("habit_$id")
-            .remove("missed_$id")
-            .apply()
     }
 
     fun scheduleIgnoredReminder(context: Context, id: Long, dueAt: Long) {
